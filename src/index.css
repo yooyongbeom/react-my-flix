@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #e50914; /* → bg-brand, text-brand, border-brand */
+  --color-ink: #141414; /* → bg-ink, text-ink */
+  --font-display: "Bebas Neve", sans-serif; /* → font-display */
+}
+
+body {
+  @apply bg-ink text-white;
+}
