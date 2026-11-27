@@ -1,4 +1,6 @@
 import { cn } from "../lib/cn";
+import { ProfileAvatar } from "./ProfileAvatar";
+import { SearchForm } from "./SearchForm";
 
 const menus = [
   { label: "홈", href: "/" },
@@ -27,6 +29,10 @@ export const Header = ({ current = "/" }: { current?: string }) => {
           ))}
         </ul>
       </nav>
+      <div className="ml-auto flex items-center gap-4">
+        <SearchForm onSearch={(keyword) => console.log("검색 : ", keyword)} />
+        <ProfileAvatar />
+      </div>
     </header>
   );
 };
