@@ -1,19 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-import z from "zod";
 import { dummyMovies } from "../data/dummy";
 import { MovieCard } from "../components/MovieCard";
+import { useSearchParams } from "react-router";
 
-const searchSchema = z.object({
-  keyword: z.string().catch(""), // 없거나 이상한 값이면 ""로
-});
-
-export const Route = createFileRoute("/search")({
-  validateSearch: searchSchema,
-  component: SearchPage,
-});
-
-function SearchPage() {
-  const { keyword } = Route.useSearch();
+export const SearchPage = () => {
+  const [searchParams] = useSearchParams();
+  const keyword = searchParams.get("keyword") ?? "";
   const results = dummyMovies.filter((m) => m.title.includes(keyword));
 
   return (
@@ -27,4 +18,4 @@ function SearchPage() {
       </div>
     </main>
   );
-}
+};

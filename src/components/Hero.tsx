@@ -1,6 +1,6 @@
 //import moduleName from 'module';
 
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router";
 import type { Movie } from "../types";
 
 export const Hero = ({ movie }: { movie: Movie }) => {
@@ -20,8 +20,7 @@ export const Hero = ({ movie }: { movie: Movie }) => {
             ▶ 재생
           </button>
           <Link
-            to="/movies/$movieId"
-            params={{ movieId: String(movie.id) }}
+            to={`/movies/${movie.id}`}
             className="rounded bg-white/20 px-6 py-2 font-bold hover:bg-white/30"
           >
             상세 정보

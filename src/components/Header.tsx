@@ -1,6 +1,7 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { cn } from "../lib/cn";
 import { ProfileAvatar } from "./ProfileAvatar";
 import { SearchForm } from "./SearchForm";
+import { Link, NavLink, useNavigate } from "react-router";
 
 const menus = [
   { label: "홈", to: "/" },
@@ -12,22 +13,25 @@ export const Header = () => {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex h-16 items-center gap-8 bg-linear-to-b from-black/80 to-transparent px-6 md:px-12">
-      <a href="/" className="font-display text-3xl tracking-wide text-brand">
+      <Link to="/" className="font-display text-3xl tracking-wide text-brand">
         MY-FLIX
-      </a>
+      </Link>
       <nav>
         <ul className="flex gap-5 text-sm">
           {menus.map((m) => (
             <li key={m.to}>
-              <Link
+              <NavLink
                 to={m.to}
-                activeOptions={{ exact: true }}
-                className="transition hover:text-white"
-                activeProps={{ className: "font-bold text-white" }}
-                inactiveProps={{ className: "text-white/70" }}
+                end
+                className={({ isActive }) =>
+                  cn(
+                    "text-white/70 transition hover:text-white",
+                    isActive && "font-bold text-white"
+                  )
+                }
               >
                 {m.label}
-              </Link>
+              </NavLink>
             </li>
           ))}
         </ul>
@@ -35,7 +39,7 @@ export const Header = () => {
       <div className="ml-auto flex items-center gap-4">
         <SearchForm
           onSearch={(keyword) =>
-            navigate({ to: "/search", search: { keyword } })
+            navigate(`/search?keyword=${encodeURIComponent(keyword)}`)
           }
         />
         <ProfileAvatar />

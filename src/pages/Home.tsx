@@ -1,13 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "../components/Hero";
 import { dummyMovies } from "../data/dummy";
 import { MovieRow } from "../components/MovieRow";
 
-export const Route = createFileRoute("/")({
-  component: Home,
-});
-
-function Home() {
+export const Home = () => {
   return (
     <main className="flex flex-col gap-10 pb-20">
       <title>홈 | MYFLIX</title>
@@ -17,4 +12,4 @@ function Home() {
       <MovieRow title="인기 영화" movies={[...dummyMovies].reverse()} />
     </main>
   );
-}
+};

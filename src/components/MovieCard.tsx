@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router";
 import { cn } from "../lib/cn";
 import type { Movie } from "../types";
 
@@ -16,11 +16,7 @@ export const MovieCard = ({
         className
       )}
     >
-      <Link
-        to="/movies/$movieId"
-        params={{ movieId: String(movie.id) }}
-        className="block h-full"
-      >
+      <Link to={`/movies/${movie.id}`} className="block h-full">
         <img
           src={movie.poster_path ?? ""}
           alt={movie.title}

@@ -1,12 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { dummyMovies } from "../../data/dummy";
+import { useParams } from "react-router";
+import { dummyMovies } from "../data/dummy";
 
-export const Route = createFileRoute("/movies/$movieId")({
-  component: MovieDetail,
-});
-
-function MovieDetail() {
-  const { movieId } = Route.useParams();
+export const MovieDetail = () => {
+  const { movieId } = useParams(); // string | undefined
   const movie = dummyMovies.find((m) => m.id === Number(movieId));
   if (!movie) return <p className="px-12 pt-32">영화를 찾을 수 없어요.</p>;
 
@@ -27,4 +23,4 @@ function MovieDetail() {
       </div>
     </main>
   );
-}
+};
