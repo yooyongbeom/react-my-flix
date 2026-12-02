@@ -1,11 +1,14 @@
-import { Outlet, createRootRoute } from "@tanstack/react-router";
+import { Outlet, createRootRouteWithContext } from "@tanstack/react-router";
 import { ProfileContext } from "../contexts/ProfileContext";
 import { Header } from "../components/Header";
+import type { QueryClient } from "@tanstack/react-query";
 
-export const Route = createRootRoute({
-  component: RootLayout,
-  notFoundComponent: () => <p className="px-12 pt-32">404 Not Found</p>,
-});
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
+  {
+    component: RootLayout,
+    notFoundComponent: () => <p className="px-12 pt-32">404 Not Found</p>,
+  }
+);
 
 function RootLayout() {
   return (

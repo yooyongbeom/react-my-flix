@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ProfileAvatar } from "./ProfileAvatar";
 import { SearchForm } from "./SearchForm";
+import { useFavorites } from "../store/favorites";
 
 const menus = [
   { label: "홈", to: "/" },
@@ -9,6 +10,7 @@ const menus = [
 
 export const Header = () => {
   const navigate = useNavigate();
+  const count = useFavorites((s) => s.movies.length);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex h-16 items-center gap-8 bg-linear-to-b from-black/80 to-transparent px-6 md:px-12">
@@ -27,6 +29,11 @@ export const Header = () => {
                 inactiveProps={{ className: "text-white/70" }}
               >
                 {m.label}
+                {m.to === "/my-list" && count > 0 && (
+                  <span className="ml-1 rounded bg-brand px-1.5 text-xs text-white">
+                    {count}
+                  </span>
+                )}
               </Link>
             </li>
           ))}

@@ -7,3 +7,15 @@ export type Movie = {
   vote_average: number;
   release_date: string;
 };
+
+export type MovieDetail = Movie & {
+  tagline: string;
+  runtime: number;
+  genres: { id: number; name: string }[];
+};
+
+export type ListResponse = {
+  page: number;
+  results: Movie[];
+  total_pages: number;
+};
