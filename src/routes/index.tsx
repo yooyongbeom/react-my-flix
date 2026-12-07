@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "../components/Hero";
-import { MovieRow } from "../components/MovieRow";
 import {
   nowPlayingQuery,
   popularQuery,
   topRatedQuery,
 } from "../queries/movies";
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { MovieSlider } from "../components/MovieSlider";
 
 export const Route = createFileRoute("/")({
   loader: ({ context: { queryClient } }) =>
@@ -30,10 +30,10 @@ function Home() {
     <main className="flex flex-col gap-10 pb-20">
       <title>홈 | MYFLIX</title>
       <Hero movie={nowPlaying.results[0]} />
-      <MovieRow title="지금 상영 중" movies={nowPlaying.results.slice(1)} />
+      <MovieSlider title="지금 상영 중" movies={nowPlaying.results.slice(1)} />
       {/* dummyMovies.toReversed()도 됨(ES2023부터 지원) */}
-      <MovieRow title="인기 영화" movies={popular.results} />
-      <MovieRow title="높은 평점" movies={topRated.results} />
+      <MovieSlider title="인기 영화" movies={popular.results} />
+      <MovieSlider title="높은 평점" movies={topRated.results} />
     </main>
   );
 }

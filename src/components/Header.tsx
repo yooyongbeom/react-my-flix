@@ -4,6 +4,7 @@ import { SearchForm } from "./SearchForm";
 import { useFavorites } from "../store/favorites";
 import { useAuth } from "../store/auth";
 import { logout } from "../lib/auth";
+import { motion, useScroll, useTransform } from "motion/react";
 
 const menus = [
   { label: "홈", to: "/" },
@@ -15,8 +16,18 @@ export const Header = () => {
   const count = useFavorites((s) => s.movies.length);
   const user = useAuth((s) => s.user);
 
+  const { scrollY } = useScroll();
+  const backgroundColor = useTransform(
+    scrollY,
+    [0, 80],
+    ["rgba(20,20,20,0)", "rgba(20,20,20,1)"],
+  );
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex h-16 items-center gap-8 bg-linear-to-b from-black/80 to-transparent px-6 md:px-12">
+    <motion.header
+      style={{ backgroundColor }}
+      className="fixed inset-x-0 top-0 z-50 flex h-16 items-center gap-8 bg-linear-to-b from-black/80 to-transparent px-6 md:px-12"
+    >
       <Link to="/" className="font-display text-3xl tracking-wide text-brand">
         MY-FLIX
       </Link>
@@ -68,6 +79,6 @@ export const Header = () => {
           </Link>
         )}
       </div>
-    </header>
+    </motion.header>
   );
 };

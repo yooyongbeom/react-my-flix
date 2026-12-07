@@ -4,18 +4,22 @@ import type { Movie } from "../types";
 import { imageUrl } from "../lib/tmdb";
 import { FavoriteButton } from "./FavoriteButton";
 
-export const MovieCard = ({
-  movie,
-  className,
-}: {
+import { motion } from "motion/react";
+
+type Props = {
   movie: Movie;
   className?: string;
-}) => {
+  layoutId?: string;
+  onPreview?: () => void;
+};
+
+export const MovieCard = ({ movie, className, layoutId, onPreview }: Props) => {
   return (
-    <div
+    <motion.div
+      layoutId={layoutId}
       className={cn(
         "group relative aspect-2/3 overflow-hidden rounded bg-zinc-800",
-        className
+        className,
       )}
     >
       <Link
@@ -30,7 +34,7 @@ export const MovieCard = ({
         />
       </Link>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 p-2 opacity-0 transition group-hover:opacity-100">
-        <div className="min-w-0">
+        {/* <div className="min-w-0">
           <p className="truncate text-sm font-bold">{movie.title}</p>
           <p className="text-xs text-white/70">
             ★ {movie.vote_average.toFixed(1)}
@@ -39,8 +43,21 @@ export const MovieCard = ({
         <FavoriteButton
           movie={movie}
           className="pointer-events-auto shrink-0"
-        />
+        /> */}
+        <div className="pointer-events-auto flex shrink-0 gap-1">
+          {onPreview && (
+            <button
+              type="button"
+              onClick={onPreview}
+              aria-label="미리보기"
+              className="grid size-8 place-items-center rounded-full border-2 border-white/70 bg-black/50"
+            >
+              ⓘ
+            </button>
+          )}
+          <FavoriteButton movie={movie} />
+        </div>
       </div>
-    </div>
+    </motion.div>
   );
 };

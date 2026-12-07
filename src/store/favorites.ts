@@ -5,6 +5,7 @@ import { persist } from "zustand/middleware";
 type FavoriteStore = {
   movies: Movie[];
   toggle: (movie: Movie) => void;
+  reorder: (from: number, to: number) => void;
 };
 
 export const useFavorites = create<FavoriteStore>()(
@@ -17,9 +18,16 @@ export const useFavorites = create<FavoriteStore>()(
             ? s.movies.filter((m) => m.id !== movie.id)
             : [...s.movies, movie],
         })),
+      reorder: (from, to) =>
+        set((s) => {
+          const movies = [...s.movies];
+          const [moved] = movies.splice(from, 1);
+          movies.splice(to, 0, moved);
+          return { movies };
+        }),
     }),
-    { name: "my-flix-favorites" }
-  )
+    { name: "my-flix-favorites" },
+  ),
 );
 
 /* 이처럼 set get을 쓰는게 보기에 더 편함
