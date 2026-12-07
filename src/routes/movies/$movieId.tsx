@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { movieQuery } from "../../queries/movies";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { imamgeUrl } from "../../lib/tmdb";
+import { imageUrl } from "../../lib/tmdb";
 import { FavoriteButton } from "../../components/FavoriteButton";
 
 export const Route = createFileRoute("/movies/$movieId")({
@@ -26,13 +26,13 @@ function MovieDetail() {
     <main className="flex flex-col gap-8 px-6 pt-32 md:flex-row md:px-12">
       <title>{`${movie.title} | MY-FLIX`}</title>
       <img
-        src={imamgeUrl(movie.backdrop_path, "original")}
+        src={imageUrl(movie.backdrop_path, "original")}
         alt=""
         className="absolute inset-x-0 top-0 h-[60vh] w-full object-cover opacity-40"
       />
       <div className="relative flex flex-col gap-8 px-6 pt-40 md:flex-row md:px-12">
         <img
-          src={imamgeUrl(movie.poster_path, "original")}
+          src={imageUrl(movie.poster_path, "original")}
           alt={movie.title}
           className="w-48 self-start rounded shadow-2xl md:w-64"
         />

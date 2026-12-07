@@ -26,7 +26,7 @@ export const searchMovies = (keyword: string, page = 1) =>
   tmdb<ListResponse>("/search/movie", { query: keyword, page: String(page) });
 
 const NO_IMAGE = "https://placehold.co/500x750/1f1f1f/888?text=No+Image";
-export const imamgeUrl = (
+export const imageUrl = (
   path: string | null,
   size: "w500" | "original" = "w500"
 ) => (path ? `https://image.tmdb.org/t/p/${size}${path}` : NO_IMAGE);

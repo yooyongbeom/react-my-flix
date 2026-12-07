@@ -2,13 +2,13 @@
 
 import { Link } from "@tanstack/react-router";
 import type { Movie } from "../types";
-import { imamgeUrl } from "../lib/tmdb";
+import { imageUrl } from "../lib/tmdb";
 
 export const Hero = ({ movie }: { movie: Movie }) => {
   return (
     <section className="relative h-[70vh] min-h-105 w-full">
       <img
-        src={imamgeUrl(movie.backdrop_path, "original")}
+        src={imageUrl(movie.backdrop_path, "original")}
         alt=""
         className="absolute inset-0 h-full w-full object-cover"
       />

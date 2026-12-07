@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { cn } from "../lib/cn";
 import type { Movie } from "../types";
-import { imamgeUrl } from "../lib/tmdb";
+import { imageUrl } from "../lib/tmdb";
 import { FavoriteButton } from "./FavoriteButton";
 
 export const MovieCard = ({
@@ -24,7 +24,7 @@ export const MovieCard = ({
         className="block h-full"
       >
         <img
-          src={imamgeUrl(movie.poster_path)}
+          src={imageUrl(movie.poster_path)}
           alt={movie.title}
           className="h-full w-full object-cover transition duration-300 group-hover:scale-110"
         />
